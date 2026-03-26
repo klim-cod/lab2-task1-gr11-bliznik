@@ -5,7 +5,9 @@ It demonstrates basic compilation and execution using Replit.
 
 # Usage
 
-Please, edit README and add some details, as instance Klim Bliznik, gr11.
+Run the program using the configured run command in Replit.
+The program outputs a simple message to the console.
+Author Klim Bliznik, gr11.
 
 # Building
 
