@@ -1,11 +1,13 @@
 # Overview
 
-It is public template of assignment `"labrabota 3"` for FPMI students
+This project is a simple console application written in C. 
+It demonstrates basic compilation and execution using Replit.
 
 # Usage
 
-Please, edit README and add some details, as instance **{add your last name, first name and group number}**.
+Please, edit README and add some details, as instance Klim Bliznik, gr11.
 
 # Building
 
-Please, import repository and use for repl.it project, which is defined in the assignment "labrabota 3".
+The project is built using GCC compiler.
+Compilation is configured in the .replit file.
