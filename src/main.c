@@ -1,41 +1,59 @@
+#include <ctype.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
-int countChar(const char *str, char target) {
+int count_letter_in_string(const char *str, char letter) {
     int count = 0;
-
-    for (int i = 0; str[i] != '\0'; i++) {
-        if (str[i] == target) {
+    char lower_letter = tolower((unsigned char)letter);
+    
+    if (str == NULL) {
+        return 0;
+    }
+    
+    for (size_t i = 0; i < strlen(str); i++) {
+        if (tolower((unsigned char)str[i]) == lower_letter) {
             count++;
         }
     }
-
     return count;
 }
 
 int main(int argc, char *argv[]) {
-    char letter;
-    int total = 0;
-
-    if (argc < 2) {
-        printf("Usage: %s string1 string2 ...\n", argv[0]);
-        return 1;
+    if (argc < 3) {
+        fprintf(stderr, "Ошибка использования:\n");
+        fprintf(stderr, "  %s <буква> <предложение1> [предложение2] ...\n", argv[0]);
+        fprintf(stderr, "Пример: %s o \"Hello world\" \"How are you?\"\n", argv[0]);
+        return EXIT_FAILURE;
     }
-
-    printf("Enter a letter: ");
-    scanf(" %c", &letter);
-
-    printf("\nInput strings:\n");
-
-    for (int i = 1; i < argc; i++) {
-        printf("%s\n", argv[i]);
-
-        int count = countChar(argv[i], letter);
-        total += count;
+    
+    char target_letter = argv[1][0];
+    if (!isalpha((unsigned char)target_letter)) {
+        fprintf(stderr, "Ошибка: второй аргумент должен быть буквой (a-z, A-Z).\n");
+        return EXIT_FAILURE;
     }
-
-    printf("\nLetter: %c\n", letter);
-    printf("Total occurrences: %d\n", total);
-
-    return 0;
+    
+    int num_sentences = argc - 2;
+    char **sentences = &argv[2];
+    
+    printf("========================================\n");
+    printf("Исходные данные:\n");
+    printf("  Искомая буква: '%c'\n", target_letter);
+    printf("  Количество предложений: %d\n\n", num_sentences);
+    for (int i = 0; i < num_sentences; i++) {
+        printf("  %d: \"%s\"\n", i + 1, sentences[i]);
+    }
+    
+    int total_count = 0;
+    printf("\nРезультат подсчета:\n");
+    for (int i = 0; i < num_sentences; i++) {
+        int count = count_letter_in_string(sentences[i], target_letter);
+        total_count += count;
+        printf("  Предложение %d: %d вхождений\n", i + 1, count);
+    }
+    
+    printf("\n  ОБЩЕЕ количество букв '%c': %d\n", target_letter, total_count);
+    printf("========================================\n");
+    
+    return EXIT_SUCCESS;
 }
