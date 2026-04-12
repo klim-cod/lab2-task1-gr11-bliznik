@@ -13,3 +13,15 @@ Author Klim Bliznik, gr11.
 
 The project is built using GCC compiler.
 Compilation is configured in the .replit file.
+
+## Modules
+
+### tpmp-lab2-task4
+
+Проект для работы с текстовыми файлами.
+
+Сборка:
+
+```bash
+cd tpmp-lab2-task4
+make
